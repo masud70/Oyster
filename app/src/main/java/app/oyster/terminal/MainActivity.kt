@@ -38,6 +38,7 @@ import androidx.lifecycle.Lifecycle
 import app.oyster.terminal.runtime.Distro
 import app.oyster.terminal.runtime.ShellKind
 import app.oyster.terminal.session.TerminalService
+import app.oyster.terminal.ui.AboutScreen
 import app.oyster.terminal.ui.AppearanceScreen
 import app.oyster.terminal.ui.LicensesScreen
 import app.oyster.terminal.ui.OysterTheme
@@ -48,7 +49,7 @@ import app.oyster.terminal.ui.TerminalScreen
 import app.oyster.terminal.ui.VaultScreen
 import app.oyster.terminal.ui.rememberRestoreLauncher
 
-private enum class Screen { Terminal, Setup, Settings, Appearance, Vault, Licenses }
+private enum class Screen { Terminal, Setup, Settings, Appearance, Vault, About, Licenses }
 
 class MainActivity : FragmentActivity() {
     private val app get() = application as OysterApp
@@ -185,7 +186,7 @@ class MainActivity : FragmentActivity() {
 
         if (screen != Screen.Terminal) BackHandler {
             screen = when (screen) {
-                Screen.Licenses -> Screen.Settings
+                Screen.Licenses -> Screen.About
                 Screen.Setup -> setupFrom
                 else -> Screen.Terminal
             }
@@ -228,6 +229,7 @@ class MainActivity : FragmentActivity() {
                     onOpenAppearance = { screen = Screen.Appearance },
                     onOpenVault = { screen = Screen.Vault },
                     onOpenSettings = { screen = Screen.Settings },
+                    onOpenAbout = { screen = Screen.About },
                 )
                 Screen.Settings -> SettingsScreen(
                     app = app,
@@ -237,7 +239,6 @@ class MainActivity : FragmentActivity() {
                     installed = installed,
                     onRestore = { distro -> restore(distro) },
                     onBack = { screen = Screen.Terminal },
-                    onOpenLicenses = { screen = Screen.Licenses },
                     onInstall = { distro -> openSetup(distro) },
                     onReinstall = { distro ->
                         app.installer.reset()
@@ -247,7 +248,8 @@ class MainActivity : FragmentActivity() {
                 )
                 Screen.Appearance -> AppearanceScreen(app.settings, app.paths.backgroundImage, onBack = { screen = Screen.Terminal })
                 Screen.Vault -> VaultScreen(app, onBack = { screen = Screen.Terminal })
-                Screen.Licenses -> LicensesScreen(onBack = { screen = Screen.Settings })
+                Screen.About -> AboutScreen(onBack = { screen = Screen.Terminal }, onOpenLicenses = { screen = Screen.Licenses })
+                Screen.Licenses -> LicensesScreen(onBack = { screen = Screen.About })
             }
         }
 

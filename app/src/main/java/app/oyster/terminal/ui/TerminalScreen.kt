@@ -98,6 +98,7 @@ fun TerminalScreen(
     onOpenAppearance: () -> Unit,
     onOpenVault: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenAbout: () -> Unit,
 ) {
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -174,6 +175,7 @@ fun TerminalScreen(
                     DrawerItem(OysterIcons.Palette, "Appearance") { closeDrawer(); onOpenAppearance() }
                     DrawerItem(OysterIcons.Key, "Key vault") { closeDrawer(); onOpenVault() }
                     DrawerItem(OysterIcons.Settings, "Settings") { closeDrawer(); onOpenSettings() }
+                    DrawerItem(OysterIcons.Info, "About") { closeDrawer(); onOpenAbout() }
                 }
             }
         },

@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
 import android.os.Build
+import android.provider.Settings as AndroidSettings
 import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -25,7 +26,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
-import app.oyster.terminal.BuildConfig
 import app.oyster.terminal.OysterApp
 import app.oyster.terminal.runtime.Distro
 import app.oyster.terminal.runtime.InstallState
@@ -38,7 +38,6 @@ import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import android.provider.Settings as AndroidSettings
 
 private const val PHANTOM_COMMAND = "adb shell settings put global settings_enable_monitor_phantom_procs false"
 
@@ -52,7 +51,6 @@ fun SettingsScreen(
     installed: List<Distro>,
     onRestore: (Distro) -> Unit,
     onBack: () -> Unit,
-    onOpenLicenses: () -> Unit,
     onInstall: (Distro) -> Unit,
     onReinstall: (Distro) -> Unit,
 ) {
@@ -218,11 +216,6 @@ fun SettingsScreen(
                     if (installTarget == distro) JobStatus(installState)
                 }
             }
-        }
-
-        Section("About") {
-            InfoRow("Version", BuildConfig.VERSION_NAME)
-            ActionRow("Open-source licences", onClick = onOpenLicenses)
         }
     }
 

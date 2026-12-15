@@ -46,6 +46,11 @@ object OysterIcons {
         moveTo(4f, 18f); lineTo(11f, 18f); moveTo(15f, 18f); lineTo(20f, 18f)
         moveTo(11f, 18f); arcToRelative(2f, 2f, 0f, true, true, 4f, 0f); arcToRelative(2f, 2f, 0f, true, true, -4f, 0f)
     }
+    /** About: an "i" in a circle. */
+    val Info = icon("about") {
+        moveTo(3f, 12f); arcToRelative(9f, 9f, 0f, true, true, 18f, 0f); arcToRelative(9f, 9f, 0f, true, true, -18f, 0f)
+        moveTo(12f, 11f); lineTo(12f, 16.5f); moveTo(12f, 7.5f); lineTo(12.01f, 7.5f)
+    }
     val Copy = icon("copy") {
         moveTo(9f, 9f); lineTo(20f, 9f); lineTo(20f, 20f); lineTo(9f, 20f); close()
         moveTo(5f, 15f); lineTo(4f, 15f); lineTo(4f, 4f); lineTo(15f, 4f); lineTo(15f, 5f)

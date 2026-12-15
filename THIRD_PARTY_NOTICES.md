@@ -2,7 +2,7 @@
 
 Oyster itself is licensed under the GNU General Public License v3.0 (see `LICENSE`).
 It includes or downloads the following software. The in-app list is under
-Settings → Open-source licences.
+About → Open-source licences.
 
 ## Bundled in the APK
 
