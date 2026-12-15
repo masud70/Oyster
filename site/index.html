@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oyster: a real Linux terminal for Android</title>
+  <meta name="description" content="Run Debian, Ubuntu, Fedora or Alpine on your Android phone without root. Tabs, touch-friendly keys, and a key vault that keeps your SSH keys in secure hardware.">
+  <meta name="theme-color" content="#0B1A28">
+  <meta property="og:title" content="Oyster: a real Linux terminal for Android">
+  <meta property="og:description" content="Debian, Ubuntu, Fedora or Alpine on your phone, without root.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#"><img src="icon.svg" alt="" width="28" height="28"> Oyster</a>
+    <nav>
+      <a href="#linux">Linux systems</a>
+      <a href="#vault">Key vault</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/masud70/Oyster">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>A real Linux terminal<br>for your Android phone.</h1>
+        <p class="lead">Debian, Ubuntu, Fedora or Alpine, without root. Install <code>git</code>,
+          Python, <code>ssh</code> and thousands of other tools, with SSH keys that never leave
+          your phone's secure hardware.</p>
+        <div class="cta">
+          <a class="button" href="https://github.com/masud70/Oyster/releases/latest/download/Oyster.apk">
+            Download Oyster.apk
+          </a>
+          <a class="button ghost" href="https://github.com/masud70/Oyster/releases">All releases</a>
+        </div>
+        <p class="fine"><span id="version">Latest release</span> · Android 8.0+ · 64-bit ARM · about 2 MB · free and open source</p>
+      </div>
+
+      <figure class="terminal" aria-label="An Oyster session in Debian">
+        <div class="bar">
+          <span class="tab active">Debian 1</span>
+          <span class="tab">Ubuntu 1</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </div>
+<pre><b>Welcome to Oyster</b> · Debian 13
+
+Install software   <i class="c">apt update &amp;&amp; apt install NAME</i>
+Vault, clipboard   <i class="c">oy help</i>
+
+<i class="d">root</i># <i class="c">python3</i>
+python3 is not installed. Install it with:
+  <i class="c">apt update &amp;&amp; apt install python3</i>
+<i class="d">root</i># <i class="c">git clone git@github.com:you/app.git</i>
+Cloning into 'app'...
+Receiving objects: 100% (412/412), done.
+<i class="d">root</i># <i class="c">cd app</i>
+<i class="d">app</i># <i class="c">make test; oy notify "tests done"</i>
+<i class="g">✓ 48 passed</i>
+<i class="d">app</i># <span class="cursor"> </span></pre>
+        <div class="keys" aria-hidden="true">
+          <span>ESC</span><span>/</span><span>-</span><span>HOME</span><span>↑</span><span>END</span><span>PGUP</span>
+          <span>TAB</span><span>CTRL</span><span>ALT</span><span>←</span><span>↓</span><span>→</span><span>PGDN</span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="features" aria-label="Features">
+      <article>
+        <h3>Real Linux, no root</h3>
+        <p>Official Linux systems run inside the app. Nothing outside it changes, and your phone stays as it is.</p>
+      </article>
+      <article>
+        <h3>Sessions in tabs</h3>
+        <p>Open as many sessions as you like, in any installed system or in Android's own shell. They keep running in the background.</p>
+      </article>
+      <article>
+        <h3>Made for touch</h3>
+        <p>Tap inside a command to move the cursor there. A key row adds Esc, Ctrl, Tab and the arrows. Pinch to zoom.</p>
+      </article>
+      <article>
+        <h3>Key vault</h3>
+        <p>SSH keys live in the phone's secure hardware, and <code>ssh</code> and <code>git</code> use them automatically. Secrets are encrypted outside Linux.</p>
+      </article>
+      <article>
+        <h3>Talks to Android</h3>
+        <p><code>oy</code> copies to the clipboard, opens files and links in other apps, and shows notifications when a job is done.</p>
+      </article>
+      <article>
+        <h3>Make it yours</h3>
+        <p>Eight themes and your own, a background photo, text size, cursor style, and the prompt the way you like it.</p>
+      </article>
+    </section>
+
+    <section id="linux">
+      <h2>Pick your Linux</h2>
+      <p class="section-lead">Install one, or several side by side. Each keeps its own files and opens its own sessions.</p>
+      <div class="distros">
+        <article>
+          <h3>Debian 13</h3>
+          <p>Stable and lean. A dependable everyday system.</p>
+          <dl><dt>Download</dt><dd>30 MB</dd><dt>On your phone</dt><dd>about 100 MB</dd></dl>
+          <code>apt install NAME</code>
+        </article>
+        <article>
+          <h3>Ubuntu 26.04 LTS</h3>
+          <p>Newer software, and most online guides are written for it.</p>
+          <dl><dt>Download</dt><dd>35 MB</dd><dt>On your phone</dt><dd>about 110 MB</dd></dl>
+          <code>apt install NAME</code>
+        </article>
+        <article>
+          <h3>Fedora 45</h3>
+          <p>The newest versions of compilers, languages and tools.</p>
+          <dl><dt>Download</dt><dd>69 MB</dd><dt>On your phone</dt><dd>about 210 MB</dd></dl>
+          <code>dnf install NAME</code>
+        </article>
+        <article>
+          <h3>Alpine 3.25</h3>
+          <p>Tiny and quick to set up, built on BusyBox and musl.</p>
+          <dl><dt>Download</dt><dd>4 MB</dd><dt>On your phone</dt><dd>about 10 MB</dd></dl>
+          <code>apk add NAME</code>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="steps">
+      <h2>Get started in a minute</h2>
+      <ol>
+        <li><b>Download</b> <a href="https://github.com/masud70/Oyster/releases/latest/download/Oyster.apk">Oyster.apk</a> on your phone.</li>
+        <li><b>Open it</b> and allow your browser to install apps if Android asks.</li>
+        <li><b>Choose a Linux system.</b> Oyster downloads and sets it up for you.</li>
+      </ol>
+      <p class="note">To update, install the newest <code>Oyster.apk</code> over the old one. Your systems and files stay.</p>
+    </section>
+
+    <section id="vault" class="split">
+      <div>
+        <h2>SSH keys that can't be copied</h2>
+        <p>Create a key in the vault and Android Keystore generates it in your phone's secure
+          hardware. The private key never leaves it, not even for Oyster. <code>ssh</code>,
+          <code>git</code> and <code>scp</code> in every session use it automatically,
+          after your fingerprint unlocks the vault.</p>
+        <p>Keep API tokens and passwords in the vault too, encrypted and out of reach of <code>rm -rf</code>,
+          and use them without writing them into files.</p>
+      </div>
+<pre class="snippet"><i class="d">root</i># <i class="c">oy ssh-keys</i>
+ecdsa-sha2-nistp256 AAAAE2VjZHNh… github
+<i class="d">root</i># <i class="c">ssh -T git@github.com</i>
+Hi you! You've successfully authenticated.
+<i class="d">root</i># <i class="c">export TOKEN="$(oy vault get API_TOKEN)"</i></pre>
+    </section>
+
+    <section id="oy">
+      <h2>The <code>oy</code> command</h2>
+      <p class="section-lead">One command connects Linux to your phone.</p>
+      <table class="commands">
+        <tr><td><code>oy clip get</code> · <code>oy clip set TEXT</code></td><td>Read or set the Android clipboard. Pipe into it: <code>ls | oy clip set</code></td></tr>
+        <tr><td><code>oy open FILE</code> · <code>oy open URL</code></td><td>Open a file in an Android app, or a link in your browser</td></tr>
+        <tr><td><code>oy notify TEXT</code></td><td>Show a notification, e.g. when a long job ends</td></tr>
+        <tr><td><code>oy vault get NAME</code></td><td>Print a secret from the key vault</td></tr>
+        <tr><td><code>oy ssh-keys</code></td><td>Print your SSH public keys</td></tr>
+      </table>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>Does my phone need to be rooted?</summary>
+        <p>No. Oyster uses <a href="https://proot-me.github.io">PRoot</a> to run Linux as a normal app.
+          You are <code>root</code> inside Linux, but the app has no special rights on your phone.</p>
+      </details>
+      <details>
+        <summary>Which phones does it work on?</summary>
+        <p>Phones with Android 8.0 or newer and a 64-bit ARM processor (arm64), which covers almost
+          every phone from the last several years.</p>
+      </details>
+      <details>
+        <summary>What doesn't work?</summary>
+        <p>Anything that needs privileged kernel features: <code>systemd</code> and services, <code>ping</code>,
+          Docker, kernel modules and mounting disks. Heavy builds and large installs are slower than on a computer.</p>
+      </details>
+      <details>
+        <summary>A long job stopped with "signal 9". Why?</summary>
+        <p>Android 12 and newer limit background processes. Oyster's Settings explain the one-time fix
+          (an <code>adb</code> command run from a computer). Setting Battery to <i>Unrestricted</i> and turning
+          on the wake lock also help.</p>
+      </details>
+      <details>
+        <summary>Can I use my phone's files?</summary>
+        <p>Yes. Turn on <i>Phone storage in Linux</i> in Settings, and your shared storage appears at <code>~/storage</code>.</p>
+      </details>
+      <details>
+        <summary>What does Oyster collect?</summary>
+        <p>Nothing. No accounts, ads, analytics or tracking. It goes online only to download the Linux system
+          you choose, and for whatever you run yourself.</p>
+      </details>
+      <details>
+        <summary>How do I keep my work safe?</summary>
+        <p>Settings → <i>Back up</i> saves a whole system to a <code>.tar.gz</code> file, and the key vault can export
+          your secrets with a passphrase. Uninstalling Oyster deletes everything inside it.</p>
+      </details>
+    </section>
+
+    <section class="closing">
+      <img src="icon.svg" alt="" width="64" height="64">
+      <h2>Linux in your pocket.</h2>
+      <a class="button" href="https://github.com/masud70/Oyster/releases/latest/download/Oyster.apk">Download Oyster.apk</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Oyster is free software under the <a href="https://github.com/masud70/Oyster/blob/main/LICENSE">GPL-3.0</a>. Built on <a href="https://github.com/termux/termux-app">Termux</a>'s terminal and
+      <a href="https://proot-me.github.io">PRoot</a>.
+      <a href="https://github.com/masud70/Oyster">Source code</a> ·
+      <a href="https://github.com/masud70/Oyster/blob/main/THIRD_PARTY_NOTICES.md">Licences</a> ·
+      <a href="https://github.com/masud70/Oyster/issues">Report a problem</a></p>
+    <p class="trademarks">Debian is a registered trademark of Software in the Public Interest, Inc. Ubuntu is a registered
+      trademark of Canonical Ltd. Fedora is a trademark of Red Hat, Inc. Oyster is not affiliated with or endorsed by them.</p>
+  </footer>
+
+  <script>
+    // Shows the newest version next to the download button. The button works without it.
+    fetch("https://api.github.com/repos/masud70/Oyster/releases/latest")
+      .then(r => r.ok ? r.json() : null)
+      .then(release => {
+        if (release && release.tag_name) document.getElementById("version").textContent = "Version " + release.tag_name.replace(/^v/, "");
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

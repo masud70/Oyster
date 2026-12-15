@@ -1,0 +1,75 @@
+# Publishes a release when a version tag is pushed:
+#   git tag v0.2.0 && git push origin v0.2.0
+# The APK is signed with the release key from the repository secrets
+# (tools/make-release-key.sh creates it) and attached to a GitHub release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      OYSTER_KEYSTORE_BASE64: ${{ secrets.OYSTER_KEYSTORE_BASE64 }}
+      OYSTER_KEYSTORE_PASSWORD: ${{ secrets.OYSTER_KEYSTORE_PASSWORD }}
+      OYSTER_KEY_ALIAS: ${{ secrets.OYSTER_KEY_ALIAS }}
+      OYSTER_KEY_PASSWORD: ${{ secrets.OYSTER_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the version from the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME is not a version like v1.2.3"; exit 1
+          fi
+          echo "OYSTER_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Unpack the signing key
+        run: |
+          for name in OYSTER_KEYSTORE_BASE64 OYSTER_KEYSTORE_PASSWORD OYSTER_KEY_ALIAS OYSTER_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Repository secret $name is missing. Run tools/make-release-key.sh and add its secrets."; exit 1
+            fi
+          done
+          echo "$OYSTER_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "OYSTER_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - uses: ./.github/actions/setup
+
+      - name: Test and build
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease
+
+      - name: Check the signature and collect the files
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
+          apksigner="$ANDROID_HOME/build-tools/37.0.0/apksigner"
+          "$apksigner" verify --print-certs "$apk" | tee signature.txt
+          if grep -q "CN=Android Debug" signature.txt; then
+            echo "::error::The APK is signed with the debug key"; exit 1
+          fi
+          mkdir dist
+          cp "$apk" dist/Oyster.apk
+          (cd dist && sha256sum Oyster.apk > Oyster.apk.sha256)
+          cat dist/Oyster.apk.sha256
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          [[ "$OYSTER_VERSION" == *-* ]] && flags+=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" dist/Oyster.apk dist/Oyster.apk.sha256 \
+            --title "Oyster $OYSTER_VERSION" --generate-notes --verify-tag "${flags[@]}"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One entry per Linux system (runtime/Distro.kt): `oy open FILE` shares files from it. -->
+<paths>
+    <files-path name="debian" path="debian/" />
+    <files-path name="ubuntu" path="ubuntu/" />
+    <files-path name="fedora" path="fedora/" />
+    <files-path name="alpine" path="alpine/" />
+    <external-path name="storage" path="." />
+</paths>

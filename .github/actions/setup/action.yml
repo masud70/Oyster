@@ -1,0 +1,17 @@
+name: Set up the Android build
+description: JDK, the Android SDK packages Oyster builds with, and Gradle's cache.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: "25"
+    - uses: android-actions/setup-android@v4
+      with:
+        packages: ""
+    - name: Install SDK packages
+      shell: bash
+      run: |
+        sdkmanager "platforms;android-37.2" "build-tools;37.0.0" "ndk;27.1.12297006" > /dev/null
+    - uses: gradle/actions/setup-gradle@v6

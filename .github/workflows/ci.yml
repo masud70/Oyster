@@ -1,0 +1,26 @@
+# Builds and tests every push and pull request, so a broken build is seen before a release.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["site/**", "**.md"]
+  pull_request:
+    paths-ignore: ["site/**", "**.md"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Unit tests and release build
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease
+      - uses: actions/upload-artifact@v7
+        with:
+          name: oyster-ci-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          retention-days: 7

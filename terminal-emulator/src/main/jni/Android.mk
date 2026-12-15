@@ -1,0 +1,7 @@
+LOCAL_PATH:= $(call my-dir)
+include $(CLEAR_VARS)
+LOCAL_MODULE:= libtermux
+LOCAL_SRC_FILES:= termux.c
+# Align ELF segments to 16 KB so the library works on 16 KB page-size devices (required by Google Play).
+LOCAL_LDFLAGS += -Wl,-z,max-page-size=16384
+include $(BUILD_SHARED_LIBRARY)
